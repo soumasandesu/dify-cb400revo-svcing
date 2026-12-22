@@ -1,0 +1,15 @@
+# Local manuals & copyrighted PDFs
+*.pdf
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Secrets / env
+.env
+.env.*
+
+# OS / editor
+.DS_Store
+Thumbs.db

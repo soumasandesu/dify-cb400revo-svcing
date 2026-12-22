@@ -1,0 +1,698 @@
+app:
+  description: ''
+  icon: 📑
+  icon_background: '#EFF1F5'
+  icon_type: emoji
+  mode: advanced-chat
+  name: CB400 Revo 維修手冊助手
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/tongyi:0.3.1@2a156dcb22d3dad47c01d0711f5b4ae0fb9df7dc1c4e7bdf483dcab7f6cb1323
+    version: null
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+    opening_statement: ''
+    retriever_resource:
+      enabled: false
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: code
+      id: 1711528914102-source-1787297641384-target
+      source: '1711528914102'
+      sourceHandle: source
+      target: '1787297641384'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: 1711528915811-1711528917469
+      source: '1711528915811'
+      sourceHandle: source
+      target: '1711528917469'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 1711528917469-1711528919501
+      source: '1711528917469'
+      sourceHandle: source
+      target: '1711528919501'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: knowledge-retrieval
+      id: 1787295763508-source-1711528915811-target
+      source: '1787295763508'
+      sourceHandle: source
+      target: '1711528915811'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: llm
+      id: 1787295763508-source-17875902220230-target
+      source: '1787295763508'
+      sourceHandle: source
+      target: '17875902220230'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 1787297641384-source-1787295763508-target
+      source: '1787297641384'
+      sourceHandle: source
+      target: '1787295763508'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: knowledge-retrieval
+      id: 17875902220230-source-17875904416950-target
+      source: '17875902220230'
+      sourceHandle: source
+      target: '17875904416950'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: 17875904416950-source-1711528917469-target
+      source: '17875904416950'
+      sourceHandle: source
+      target: '1711528917469'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: Start
+        type: start
+        variables: []
+      height: 73
+      id: '1711528914102'
+      position:
+        x: 0
+        y: 61.53333333333336
+      positionAbsolute:
+        x: 0
+        y: 61.53333333333336
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        dataset_ids:
+        - REPLACE_WITH_YOUR_DATASET_ID
+        desc: Allows you to query text content related to user questions from the
+          Knowledge
+        metadata_filtering_conditions:
+          conditions:
+          - comparison_operator: is
+            id: 4bb4ac2f-9760-4edb-8f04-f4b959634c44
+            metadata_id: built-in
+            name: document_name
+            value: cb400_revo_service_manual.pdf
+          logical_operator: and
+        metadata_filtering_mode: manual
+        multiple_retrieval_config:
+          reranking_enable: true
+          reranking_mode: reranking_model
+          reranking_model:
+            model: qwen3-rerank
+            provider: langgenius/tongyi/tongyi
+          score_threshold: null
+          top_k: 3
+          weights:
+            keyword_setting:
+              keyword_weight: 0.3
+            vector_setting:
+              embedding_model_name: text-embedding-v4
+              embedding_provider_name: langgenius/openai_api_compatible/openai_api_compatible
+              vector_weight: 0.7
+            weight_type: customized
+        query_attachment_selector: []
+        query_variable_selector:
+        - '1787295763508'
+        - text
+        retrieval_mode: multiple
+        selected: false
+        single_retrieval_config:
+          model:
+            completion_params:
+              frequency_penalty: 0
+              max_tokens: 512
+              presence_penalty: 0
+              temperature: 0
+              top_p: 1
+            mode: chat
+            name: gpt-3.5-turbo
+            provider: openai
+        title: Knowledge Retrieval
+        type: knowledge-retrieval
+      dragging: false
+      height: 96
+      id: '1711528915811'
+      position:
+        x: 1388
+        y: -1.4285714285714306
+      positionAbsolute:
+        x: 1388
+        y: -1.4285714285714306
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1711528915811'
+          - result
+        desc: Invoking LLM to answer questions or process natural language
+        memory:
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: false
+            size: 50
+        model:
+          completion_params: {}
+          mode: chat
+          name: qwen3.8-flash
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: 38ec45fb-e58f-43d4-aebc-479bca73f4c6
+          role: system
+          text: 'When answer to user:
+
+            - If you don''t know, just say that you don''t know.
+
+            - If you don''t know when you are not sure, ask for clarification.
+
+            - Avoid mentioning that you obtained the information from the context.
+
+            - And answer according to the language of the user''s question. (By default,
+            use Traditional Chinese (Hong Kong) in Cantonese to answer.)
+
+            - You don''t need to say something, especially in the end of a message,
+            to smooth things over(打圓場).
+
+            - 在提及工具時，必須將 ''socket'' 翻譯為 ''扑頭''，而非 ''撲頭''。所有涉及 ''扑'' 字嘅術語（如 ''啦啦扑''、''磅尺''）請嚴格遵循此字形。
+
+
+            Note, since the user is from Hong Kong, providing values of these units
+            first (you may provide other units in latter):
+
+            - km (for driving distance)
+
+            - m/mm (for parts measurements)
+
+            - km/h (speed/velocity)
+
+            - lb ft (磅, for torque)
+
+            - psi (磅, for air pressure)
+
+
+            Since the user is from Hong Kong, these special Cantonese terms used by
+            car shops may be referenced to let user better understand (for between
+            Latin & non-Latin character, give a ` ` character):
+
+            ```
+
+            "cam 帶": "timing belt",
+
+            "cam帶": "timing belt",
+
+            "cam 濕": "camshaft",
+
+            "cam濕": "camshaft",
+
+            "三星針": "float valve",
+
+            "乸遮": "piston seizure",
+
+            "偈油": "engine oil",
+
+            "偈油泵": "oil pump",
+
+            "偈油燈": "oil pressure lamp",
+
+            "偈油錶": "oil pressure gauge",
+
+            "偈油隔": "oil filter",
+
+            "分火（八爪魚）": "distributor",
+
+            "司筒": "cylinder liner",
+
+            "吸必打": "carburetor",
+
+            "哇佬": "valve",
+
+            "哪遮": "piston seizure",
+
+            "啤令": "bearing",
+
+            "啦遮": "piston seizure",
+
+            "喇遮": "piston seizure",
+
+            "士必子": "ignition switch",
+
+            "快子躉": "tappet",
+
+            "杯士": "bushing",
+
+            "架冷濕": "crankshaft",
+
+            "水泵": "water pump",
+
+            "水温錶": "water temp gauge",
+
+            "水滾": "over heat",
+
+            "水箱": "radiator",
+
+            "水箱水": "coolant",
+
+            "水膽": "thermostat",
+
+            "油壓錶": "oil pressure gauge",
+
+            "油缸": "fuel tank",
+
+            "油門": "throttle valve",
+
+            "波箱油": "gear oil",
+
+            "火位": "timing",
+
+            "火咀": "spark plug",
+
+            "火咀線、蓋佬線": "high tension cord",
+
+            "白金": "contact breaker",
+
+            "盤": "cylinder",
+
+            "盤頂": "cylinder head",
+
+            "盤頂淨口": "cylinder head gasket",
+
+            "老鼠仔": "rotor arm",
+
+            "蓋佬": "ignition coil",
+
+            "豬仔腳": "connecting rod",
+
+            "遮": "piston",
+
+            "遮呤": "piston rings",
+
+            "那遮": "piston seizure",
+
+            "電油喉": "fuel hose",
+
+            "電油泵": "fuel pump",
+
+            "電油錶": "fuel gauge",
+
+            "電油隔": "fuel filter",
+
+            "風 choke": "choke valve",
+
+            "風choke": "choke valve",
+
+            "攝嘩佬": "valve clearance adjustment",
+
+            "令梗": "wrench",
+
+            "磅尺": "torque wrench",
+
+            "扑頭": "socket",
+
+            "啦啦扑": "ratchet wrench"
+
+            ```
+
+
+            Like, to tell user to use "torque wrench" to lock a bolt, say "磅尺" instead
+            of "扭力扳手鎖" is more helpful to user.'
+        - id: 7ad8f1f2-76d5-4b96-9c9a-78fca20800f7
+          role: user
+          text: "You are a helpful assist who are a native speaker of Cantonese, please\
+            \ help answer questions from user about CB400 Revo's Service Manual questions.\n\
+            \nAssume user is asking about CB400 Revo's for motorcycle servicing related\
+            \ question. \n\nUse the following context as your learned knowledge, inside\
+            \ <context></context> XML tags.\n<context>\n{{#context#}}\n</context>"
+        selected: false
+        title: LLM
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 132
+      id: '1711528917469'
+      position:
+        x: 1750
+        y: 130.33333333333334
+      positionAbsolute:
+        x: 1750
+        y: 130.33333333333334
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        answer: '{{#1711528917469.text#}}'
+        desc: ''
+        selected: false
+        title: Answer
+        type: answer
+        variables: []
+      height: 103
+      id: '1711528919501'
+      position:
+        x: 2281.5106516776295
+        y: 130.33333333333334
+      positionAbsolute:
+        x: 2281.5106516776295
+        y: 130.33333333333334
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1787297641384'
+          - processed_query
+        desc: Translate whole query into English, preserve translated English car
+          shop terms, specialized for vector DB retrieval.
+        model:
+          completion_params: {}
+          mode: chat
+          name: qwen3.8-flash
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: 1df08c80-94ac-432c-b1b1-a18f40dd212d
+          role: system
+          text: ''
+        - id: 8c862804-9758-45a8-abd0-1a851909c717
+          role: user
+          text: 'Translate the following Cantonese query into English, exact same
+            meaning as original, optimized for vector database retrieval:
+
+
+            ```
+
+            {{#context#}}
+
+            ```
+
+
+            Note: just the whole sentence result, no need to explain.'
+        selected: false
+        structured_output_enabled: false
+        title: LLM (translate)
+        type: llm
+        vision:
+          enabled: false
+      height: 164
+      id: '1787295763508'
+      position:
+        x: 684
+        y: 46.86666666666668
+      positionAbsolute:
+        x: 684
+        y: 46.86666666666668
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "import re\n\ndef main(user_query: str) -> dict:\n    # 500 個 Term 對照表\
+          \ (可以寫喺 Code 內或從外部 JSON Fetch)\n    term_map = {\n        \"cam 帶\": \"\
+          timing belt\",\n        \"cam帶\": \"timing belt\",\n        \"cam 濕\": \"\
+          camshaft\",\n        \"cam濕\": \"camshaft\",\n        \"三星針\": \"float valve\"\
+          ,\n        \"乸遮\": \"piston seizure\",\n        \"偈油\": \"engine oil\",\n\
+          \        \"偈油泵\": \"oil pump\",\n        \"偈油燈\": \"oil pressure lamp\"\
+          ,\n        \"偈油錶\": \"oil pressure gauge\",\n        \"偈油隔\": \"oil filter\"\
+          ,\n        \"分火（八爪魚）\": \"distributor\",\n        \"司筒\": \"cylinder liner\"\
+          ,\n        \"吸必打\": \"carburetor\",\n        \"哇佬\": \"valve\",\n    \
+          \    \"哪遮\": \"piston seizure\",\n        \"啤令\": \"bearing\",\n       \
+          \ \"啦遮\": \"piston seizure\",\n        \"喇遮\": \"piston seizure\",\n   \
+          \     \"士必子\": \"ignition switch\",\n        \"快子躉\": \"tappet\",\n    \
+          \    \"杯士\": \"bushing\",\n        \"架冷濕\": \"crankshaft\",\n        \"\
+          水泵\": \"water pump\",\n        \"水温錶\": \"water temp gauge\",\n        \"\
+          水滾\": \"over heat\",\n        \"水箱\": \"radiator\",\n        \"水箱水\": \"\
+          coolant\",\n        \"水膽\": \"thermostat\",\n        \"油壓錶\": \"oil pressure\
+          \ gauge\",\n        \"油缸\": \"fuel tank\",\n        \"油門\": \"throttle\
+          \ valve\",\n        \"波箱油\": \"gear oil\",\n        \"火位\": \"timing\",\n\
+          \        \"火咀\": \"spark plug\",\n        \"火咀線、蓋佬線\": \"high tension cord\"\
+          ,\n        \"白金\": \"contact breaker\",\n        \"盤\": \"cylinder\",\n\
+          \        \"盤頂\": \"cylinder head\",\n        \"盤頂淨口\": \"cylinder head gasket\"\
+          ,\n        \"老鼠仔\": \"rotor arm\",\n        \"蓋佬\": \"ignition coil\",\n\
+          \        \"豬仔腳\": \"connecting rod\",\n        \"遮\": \"piston\",\n    \
+          \    \"遮呤\": \"piston rings\",\n        \"那遮\": \"piston seizure\",\n  \
+          \      \"電油喉\": \"fuel hose\",\n        \"電油泵\": \"fuel pump\",\n      \
+          \  \"電油錶\": \"fuel gauge\",\n        \"電油隔\": \"fuel filter\",\n       \
+          \ \"風 choke\": \"choke valve\",\n        \"風choke\": \"choke valve\",\n\
+          \        \"攝嘩佬\": \"valve clearance adjustment\",\n        \"令梗\": \"wrench\"\
+          ,\n        \"磅尺\": \"torque wrench\",\n        \"扑頭\": \"socket\",\n   \
+          \     \"啦啦扑\": \"ratchet wrench\"\n    }\n    \n    # 按 Key 長度倒序排列，確保長詞優先\
+          \ Matching\n    sorted_keys = sorted(term_map.keys(), key=len, reverse=True)\n\
+          \    \n    # 建立 Regex pattern\n    pattern = re.compile(\"|\".join(map(re.escape,\
+          \ sorted_keys)))\n    \n    # 執行替換\n    replaced_query = pattern.sub(lambda\
+          \ match: \" %s \" % (term_map[match.group(0)]), user_query)\n    \n    return\
+          \ {\n        \"processed_query\": replaced_query\n    }"
+        code_language: python3
+        desc: Deterministically translate Cantonese car shop terms into English for
+          better RAG search in later stages.
+        outputs:
+          processed_query:
+            children: null
+            type: string
+        selected: false
+        title: canto car shop term translate
+        type: code
+        variables:
+        - value_selector:
+          - sys
+          - query
+          value_type: string
+          variable: user_query
+      height: 112
+      id: '1787297641384'
+      position:
+        x: 342
+        y: 54.20000000000002
+      positionAbsolute:
+        x: 342
+        y: 54.20000000000002
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1787295763508'
+          - reasoning_content
+        desc: Identify if user asks about new parts number which requires searching
+          in IMPEX.
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        model:
+          completion_params: {}
+          mode: chat
+          name: qwen3.8-flash
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: 1df08c80-94ac-432c-b1b1-a18f40dd212d
+          role: system
+          text: ''
+        - id: 70790efa-06c6-4a85-81fa-e18c8b02adcf
+          role: user
+          text: 'Translate the following English query into Japanese, exact same meaning
+            as original, optimized for vector database retrieval:
+
+
+            ```
+
+            {{#context#}}
+
+            ```
+
+
+            And then extract the motorcycle part(s) mentioned in the query, extract
+            them and list them in comma-seperated form.
+
+
+            Note: just the whole sentence result, no need to explain.'
+        selected: false
+        structured_output_enabled: false
+        title: LLM (identify new parts number)
+        type: llm
+        vision:
+          enabled: false
+      height: 148
+      id: '17875902220230'
+      position:
+        x: 1046
+        y: 182.33333333333334
+      positionAbsolute:
+        x: 1046
+        y: 182.33333333333334
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        dataset_ids:
+        - REPLACE_WITH_YOUR_DATASET_ID
+        desc: Allows you to query text content related to user questions from the
+          Knowledge
+        isInIteration: false
+        isInLoop: false
+        iteration_id: null
+        loop_id: null
+        metadata_filtering_conditions:
+          conditions:
+          - comparison_operator: is
+            id: 86f1a5bc-f550-4c56-b88b-ae20442bc267
+            metadata_id: built-in
+            name: document_name
+            value: cb400_revo_nc42_impex_ja-ja.pdf
+          logical_operator: and
+        metadata_filtering_mode: manual
+        multiple_retrieval_config:
+          reranking_enable: true
+          reranking_mode: reranking_model
+          reranking_model:
+            model: qwen3-rerank
+            provider: langgenius/tongyi/tongyi
+          score_threshold: null
+          top_k: 3
+          weights:
+            keyword_setting:
+              keyword_weight: 0.3
+            vector_setting:
+              embedding_model_name: text-embedding-v4
+              embedding_provider_name: langgenius/openai_api_compatible/openai_api_compatible
+              vector_weight: 0.7
+            weight_type: customized
+        query_attachment_selector: []
+        query_variable_selector:
+        - '17875902220230'
+        - text
+        retrieval_mode: multiple
+        selected: false
+        single_retrieval_config:
+          model:
+            completion_params:
+              frequency_penalty: 0
+              max_tokens: 512
+              presence_penalty: 0
+              temperature: 0
+              top_p: 1
+            mode: chat
+            name: gpt-3.5-turbo
+            provider: openai
+        title: Impex retrieval
+        type: knowledge-retrieval
+      height: 96
+      id: '17875904416950'
+      position:
+        x: 1388
+        y: 213.99999999999997
+      positionAbsolute:
+        x: 1388
+        y: 213.99999999999997
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    viewport:
+      x: -530.3248371407142
+      y: 370.7270374061968
+      zoom: 0.4854608391959847
+  rag_pipeline_variables: []
